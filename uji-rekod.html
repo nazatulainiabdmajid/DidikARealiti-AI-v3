@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uji rekod Sheet</title><meta name="robots" content="noindex">
+<script src="ai-adaptif.js"></script>
+<script src="rekod-sheet.js"></script>
+<style>body{margin:0;font:16px/1.55 system-ui,sans-serif;background:#f4f7fb;color:#141b2b}main{max-width:640px;margin:0 auto;padding:20px 16px 80px}h1{font-size:26px;margin:0 0 6px}
+.box{background:#fff;border:1px solid #d9e2ef;border-radius:14px;padding:16px;margin:14px 0}label{font-weight:700;font-size:14px}input{width:100%;box-sizing:border-box;font:inherit;padding:10px;border:1px solid #d9e2ef;border-radius:10px;margin:6px 0 10px}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:10px 16px;min-height:44px;background:#1c63b8;color:#fff;cursor:pointer}#st{color:#4f5b70;font-size:14px;margin-top:8px}</style></head>
+<body><main>
+<h1>Uji rekod ke Google Sheet</h1>
+<p>Untuk penganjur: tampal pautan Web App, jawab kuiz, kemudian semak tab Data dan Ringkasan dalam Sheet.</p>
+<div class="box"><label for="u">Pautan Web App (berakhir dengan /exec)</label><input id="u" placeholder="https://script.google.com/macros/s/…/exec"><button id="s" type="button">Simpan pautan</button><div id="st"></div></div>
+<div class="box" id="kz"></div>
+</main>
+<script>
+{
+RekodSheet.sediakan({aplikasi:"Uji rekod"});
+const u=document.getElementById('u'),st=document.getElementById('st');
+document.getElementById('s').onclick=()=>{RekodSheet.tetapkanUrl(u.value.trim());st.textContent='Disimpan. Jawab kuiz di bawah; baris masuk ke Sheet dalam 15 saat.';};
+const S=[[1,"2 + 3 = ?",["5","6","4"],"5"],[1,"Haiwan manakah bertelur?",["Ayam","Kucing","Lembu"],"Ayam"],[2,"10 × 3 = ?",["30","13","33"],"30"],[2,"Ibu negara Malaysia?",["Kuala Lumpur","Ipoh","Johor Bahru"],"Kuala Lumpur"],[3,"144 ÷ 12 = ?",["12","14","11"],"12"],[3,"Planet terbesar?",["Musytari","Zuhal","Bumi"],"Musytari"]]
+ .map(([l,t,o,a])=>({lvl:l,c:"uji",t,o,a,h:"Fikir dengan teliti."}));
+AIAdaptif.kuiz("#kz",{soalan:S,jumlah:4});
+}
+</script>
+</body></html>

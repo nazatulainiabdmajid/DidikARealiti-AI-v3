@@ -1,0 +1,48 @@
+DIDIKAREALITI AI VERSI 3 · SUSUNAN REPOSITORI
+=============================================
+
+Repositori baharu: DidikARealiti-AI-v3
+Pautan laman: https://nazatulainiabdmajid.github.io/DidikARealiti-AI-v3/
+
+FAIL DALAM PAKEJ INI
+- index.html ........ BAHARU: laman utama versi 3 (peta atas ke bawah: Gerbang, tiga cycle ADDIE,
+                      jadual 2 jam 30 minit, contoh AR dengan kod QR, kisah 2011 ke 2026, tiga komponen, penutup).
+- cycle1.html ....... BAHARU (versi 3): ADDIE, AI hasilkan 2 mockup dahulu, pilih satu, kemudian bina.
+                      Tab prompt: Umum, Guru, Pensyarah, Penjawat awam.
+- cycle1/ ........... 5 gambar inspirasi untuk Cycle 1.
+- cycle3.html, rekod-sheet.js, rekod-sheet.gs, uji-rekod.html ... Cycle 3 bonus (kod KOLB3).
+
+LANGKAH MENYUSUN REPOSITORI V3
+1. Muat turun ZIP repositori lama (DidikARealiti_AI → Code → Download ZIP) dan ekstrak.
+2. Dalam folder hasil ekstrak, TUKAR NAMA fail index.html (kit lama) kepada kit.html.
+   Laman v3 memaut ke kit.html untuk Cycle 2 (penjana prompt, slaid, FIX).
+3. Salin semua fail dalam pakej ini ke folder yang sama. Gantikan cycle1.html lama jika diminta.
+4. Cipta repositori DidikARealiti-AI-v3 (Public) → Add file → Upload files → seret SEMUA fail dan folder
+   (bukan folder induk) → Commit changes.
+5. Settings → Pages → Deploy from a branch → main, / (root) → Save. Tunggu 1 hingga 3 minit.
+
+SELEPAS TERBIT
+- Tampal pautan borang soal selidik dalam index.html: cari  window.V3_SOAL_SELIDIK = "";  dan isi di antara tanda petik.
+- Kod QR contoh AR dijana sendiri berdasarkan pautan laman, jadi ia hanya betul selepas laman diterbitkan di GitHub.
+- Uji di telefon: imbas QR Jawi dan Langit, buka Cycle 1, dan buka Cycle 3 dengan kod KOLB3.
+
+JANGAN padam repositori lama DidikARealiti_AI: template dan aplikasi guru memanggil ar-kad.js dan ai-adaptif.js
+dari sana, modul bercetak memaut ke sana, dan borang hak cipta merujuknya.
+
+KEMAS KINI: KISAH DAN BUKTI HIDUP
+- Folder kisah/ (4 gambar daripada portfolio) mesti dimuat naik bersama index.html.
+- Folder kembara/ (2 tangkapan skrin KembARaPiai) juga mesti dimuat naik.
+- Kajian tambahan (pilihan): tambah baris dalam window.V3_KAJIAN_TAMBAHAN di atas index.html.
+
+KEMAS KINI: REKA BENTUK BAHARU (diilhamkan KembARaPiai)
+- Muat naik juga folder skrin/ (tangkapan skrin telefon untuk hero dan KembARaPiai).
+- Gambar pilihan (laman menukar sendiri bila fail wujud; jika tiada, paparan asal kekal):
+    avatar/nazatul.png        avatar pemandu (segi empat sama)
+    ilustrasi/komponen.png    ilustrasi tiga komponen
+    ilustrasi/pedagogi.png    ikon Pedagogi
+    ilustrasi/kandungan.png   ikon Kandungan
+    ilustrasi/teknologi.png   ikon Teknologi AI
+    kisah/2018-kimia.jpg      gambar kit AR kimia (pilihan)
+  Nama fail mesti sama tepat: huruf kecil, tanpa jarak.
+
+- Muat naik juga tema-v3.css (tema terang untuk halaman Kitaran 1 dan Kitaran 3).

@@ -1,0 +1,103 @@
+PROMPT GAMBAR UNTUK GEMINI (DidikARealiti AI versi 3)
+======================================================
+
+1) AVATAR  ->  simpan sebagai: avatar/nazatul.png
+   (Muat naik satu foto diri yang jelas bersama prompt ini)
+
+Hasilkan avatar ilustrasi berdasarkan foto yang saya lampirkan. Kekalkan ciri wajah,
+gaya tudung dan warna kulit saya supaya mudah dikenali. Gaya: ilustrasi 3D lembut dan
+mesra seperti watak aplikasi pendidikan, bukan kartun kanak-kanak, sesuai untuk
+bengkel orang dewasa (guru, pensyarah, penjawat awam). Separuh badan, senyum mesra,
+satu tangan melambai. Pakaian kemas profesional dengan sentuhan warna biru tua (#0b2f5e)
+dan oren (#e8590c). Latar belakang satu warna krim cerah (#f8f7f3), tiada objek lain.
+Nisbah 1:1 (segi empat sama), wajah di tengah dengan ruang kosong di sekeliling kepala.
+Tiada teks, tiada logo.
+
+   Jika mahu ubah: "Kekalkan watak yang sama, tukar pose kepada menunjuk ke kanan"
+   atau "jadikan senyuman lebih semula jadi".
+
+
+2) ILUSTRASI TIGA KOMPONEN  ->  simpan sebagai: ilustrasi/komponen.png
+   (Lampirkan avatar dari langkah 1 supaya watak guru sama)
+
+Hasilkan ilustrasi rata (flat) moden untuk kerangka pendidikan. Tiga bulatan bertindih
+seperti gambar rajah Venn:
+- Bulatan kiri atas warna ungu (#7c4dff) berlabel "Pedagogi", dengan ikon kitaran
+  empat anak panah dan buku.
+- Bulatan kanan atas warna oren (#e8590c) berlabel "Kandungan", dengan ikon buku teks
+  dan dokumen bertanda semak.
+- Bulatan bawah warna biru (#1c63b8) berlabel "Teknologi AI", dengan ikon telefon
+  memaparkan objek AR 3D dan percikan bintang AI.
+Di tengah, di kawasan ketiga-tiga bulatan bertindih, letak watak guru daripada avatar
+yang saya lampirkan, dengan label kecil "Guru". Bulatan separa lut sinar supaya
+pertindihan kelihatan. Latar belakang krim cerah (#f8f7f3). Nisbah 4:3.
+Hanya empat teks ini: "Pedagogi", "Kandungan", "Teknologi AI", "Guru". Eja tepat.
+Fon sans-serif tebal. Tiada teks lain.
+
+   Semak ejaan! Jika salah: "Betulkan ejaan label kepada Pedagogi, Kandungan,
+   Teknologi AI dan Guru. Jangan ubah yang lain."
+
+
+3) TIGA IKON KOMPONEN  ->  simpan sebagai:
+      ilustrasi/pedagogi.png   ilustrasi/kandungan.png   ilustrasi/teknologi.png
+   (Hasilkan satu demi satu dalam chat yang sama supaya gayanya seragam)
+
+Hasilkan ikon aplikasi segi empat sama (1:1) gaya 3D lembut, sudut membulat,
+latar penuh warna ungu (#7c4dff). Di tengah: simbol kitaran empat anak panah
+mengelilingi buku terbuka, warna putih. Tiada teks.
+
+   Kemudian: "Ikon kedua, gaya sama, latar oren (#e8590c), simbol buku teks dengan
+   tanda semak. Tiada teks."
+   Kemudian: "Ikon ketiga, gaya sama, latar biru (#1c63b8), simbol telefon dengan
+   kiub 3D terapung dan percikan bintang. Tiada teks."
+
+
+4) (PILIHAN) KIT AR KIMIA  ->  simpan sebagai: kisah/2018-kimia.jpg
+   Lebih baik guna foto sebenar kit atau aplikasi. Saiz landskap (16:10).
+
+
+CARA SIMPAN DAN NAMAKAN
+- Dalam Gemini, klik gambar > Muat turun.
+- Namakan semula fail TEPAT seperti di atas: huruf kecil, tanpa jarak, sambungan .png
+  (atau .jpg untuk kisah/2018-kimia.jpg).
+- Saiz cadangan: avatar dan ikon 800x800, ilustrasi komponen 1200x900, setiap fail bawah 500 KB.
+  Jika terlalu besar, mampatkan di squoosh.app.
+
+
+5) LOGO DIDIKAREALITI AI  ->  simpan sebagai: logo/logo.png
+   Pilih SATU konsep. Hasilkan 3-4 variasi, pilih yang paling jelas bila dikecilkan.
+
+   KONSEP A: Akar jangkang dalam bingkai AR (paling peribadi)
+   Kaitan: metafora akar jangkang dan nilai AKAR dalam portfolio pengajaran,
+   bakau Tanjung Piai (KembARaPiai), dan ilmu yang dimanfaatkan sebagai amal yang terus tumbuh.
+
+Reka logo ikon aplikasi untuk "DidikARealiti AI", platform yang membantu guru membina
+aplikasi pembelajaran dengan realiti terimbuh (AR) dan AI. Simbol: sebatang anak pokok
+bakau dengan akar jangkang yang teguh, tumbuh di dalam empat penjuru bingkai kamera AR
+(bentuk sudut L di empat penjuru). Di hujung daun, satu percikan bintang empat bucu
+melambangkan AI. Gaya rata (flat), garisan bersih, mudah dikenali walaupun sekecil 32 piksel.
+Warna: latar segi empat bersudut bulat biru tua (#0b2f5e), bingkai dan akar putih,
+percikan bintang oren (#e8590c), sedikit hijau (#2f9e5b) pada daun. Nisbah 1:1.
+Tiada teks, tiada huruf.
+
+   KONSEP B: Kitaran Kolb menjadi kanta
+Reka logo ikon aplikasi untuk "DidikARealiti AI". Simbol: empat lengkung anak panah
+yang membentuk bulatan (kitaran pembelajaran empat fasa: Alami, Renung, Faham, Cuba),
+setiap lengkung satu warna: oren (#e8590c), ungu (#7c4dff), biru (#1c63b8), hijau
+(#2f9e5b). Di tengah bulatan, kanta kamera dengan percikan bintang kecil melambangkan
+AR dan AI. Latar putih, gaya rata moden, garisan tebal, jelas pada saiz kecil.
+Nisbah 1:1. Tiada teks.
+
+   KONSEP C: Huruf "AR" bersinar (paling ringkas)
+Reka logo ikon aplikasi minimalis: huruf "AR" tebal berwarna putih di atas segi empat
+bersudut bulat biru tua (#0b2f5e), dikelilingi empat sudut bingkai kamera AR. Satu
+percikan bintang oren (#e8590c) di penjuru kanan atas huruf R melambangkan AI.
+Gaya rata, jelas pada 32 piksel. Nisbah 1:1. Hanya teks "AR", eja tepat.
+
+   Untuk versi logo dengan nama (slaid, poster, sijil), tambah pada prompt pilihan:
+   "Sediakan juga versi mendatar: ikon di kiri, teks 'DidikARealiti AI' di kanan,
+   dengan 'AR' berwarna oren dan selebihnya biru tua. Eja tepat."
+   Simpan sebagai: logo/logo-penuh.png (untuk kegunaan luar laman).
+
+   Tip: jika Gemini menambah teks yang tidak diminta, tulis:
+   "Buang semua teks, kekalkan simbol sahaja."

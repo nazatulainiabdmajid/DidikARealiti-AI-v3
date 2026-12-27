@@ -1,0 +1,30 @@
+/* Tema v3 (diilhamkan KembARaPiai): terang, profesional, selaras dengan laman utama */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--bg:#f8f7f3;--ink:#121418;--mut:#5b6472;--blue:#0b2f5e;--deep:#0b2f5e;--or:#e8590c;--soft:#eef3f8;--line:#e3e0d8;--card:#fff}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif}
+h1,h2,h3,h4,.st .n{font-family:Inter,system-ui,sans-serif!important;letter-spacing:-.03em}
+h1{font-weight:900!important;letter-spacing:-.04em}
+h2{font-weight:900}
+.btn{border-radius:999px!important;background:#0b2f5e;color:#fff;min-height:46px;padding-inline:20px}
+.btn:hover{background:#123f78}
+.hero{background:var(--bg)!important;color:var(--ink)!important;border-bottom:1px solid var(--line)}
+.hero p{color:var(--mut)!important}
+.hero>a,.hero .back{color:#123f78!important}
+.flow span{background:#fff!important;border:1px solid var(--line)!important;color:var(--ink)}
+.flow span b,.flow b{color:var(--or)!important}
+.fan img{border-color:#15171c!important;border-width:6px!important;border-radius:26px!important;box-shadow:0 26px 50px -18px #0b2f5e66!important}
+.tab{border-color:var(--line)!important;color:var(--ink)!important;background:#fff!important}
+.tab[aria-pressed=true]{background:#0b2f5e!important;border-color:#0b2f5e!important;color:#fff!important}
+.st,.out,.card,.g{border-radius:22px}
+.lock{background:var(--bg)!important}
+.lk{box-shadow:0 30px 60px -30px #0b2f5e66!important;border:1px solid var(--line)}
+/* menu atas */
+.v3nav{position:sticky;top:0;z-index:30;background:#f8f7f3e8;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.v3w{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px);min-height:62px;display:flex;align-items:center;gap:18px}
+.v3b{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;letter-spacing:-.02em;color:var(--ink);text-decoration:none;white-space:nowrap}
+.v3b b{color:var(--or)}.v3b img{width:34px;height:34px;border-radius:9px}
+.v3nav nav{display:flex;gap:6px;margin-left:auto}
+.v3nav nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:7px 13px;border-radius:999px}
+.v3nav nav a:hover{background:#e8eef7}
+.v3nav nav a[aria-current=page]{background:#0b2f5e;color:#fff}
+@media(max-width:700px){.v3nav nav a.h{display:none}.v3b span{display:none}}

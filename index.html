@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DidikARealiti AI versi 3</title>
+<meta name="description" content="Bengkel DidikARealiti AI versi 3: bina aplikasi web interaktif dengan AI generatif melalui tiga kitaran ADDIE.">
+<script>
+/* ===== Tetapan penganjur ===== */
+window.V3_SOAL_SELIDIK = "";          /* pautan borang soal selidik */
+window.V3_AVATAR = "avatar/nazatul.png"; /* jika fail tiada, huruf awal dipaparkan */
+window.V3_PEMANDU = "Nazatul Aini";   /* nama pada gelembung pemandu */
+window.V3_KAJIAN_TAMBAHAN = [
+  /* [label, tajuk, keterangan, pautan] untuk kajian lain yang mahu ditambah */
+];
+</script>
+<link rel="icon" href="logo/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f8f7f3;--alt:#eef3f8;--warm:#f4efe6;--ink:#121418;--mut:#5b6472;--line:#e3e0d8;--card:#fff;--nv:#0b2f5e;--nv2:#123f78;--or:#e8590c;--al:#e8590c;--re:#7c4dff;--fa:#1c63b8;--cu:#2f9e5b;--blue:#1c63b8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{margin:0;line-height:1.06;letter-spacing:-.025em;font-weight:800}
+a{color:var(--nv2)}
+img{max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(4vw,18px)}
+.band{padding-block:clamp(56px,7vw,96px)}
+.alt{background:var(--alt)}.warm{background:var(--warm)}
+.eye{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:700;color:var(--nv2);margin-bottom:12px}
+.eye svg{width:16px;height:16px}
+.h2{font-size:clamp(34px,5vw,56px);font-weight:900;letter-spacing:-.035em}
+.lead{color:var(--mut);font-size:18px;max-width:34em;margin:14px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:999px;padding:12px 22px;background:var(--nv);color:#fff;text-decoration:none;font-weight:700;font-size:16px;border:0;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{background:var(--nv2);transform:translateY(-1px)}
+.btn.o{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.o:hover{box-shadow:inset 0 0 0 1.5px var(--nv)}
+.btn.or{background:var(--or)}
+.btn svg{width:18px;height:18px}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:#f8f7f3e8;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;min-height:66px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:18px;letter-spacing:-.02em}
+.brand b{color:var(--or)}
+.logo{width:38px;height:38px;flex:none}
+.lgi{object-fit:contain;border-radius:10px}.app .ic .lgi{width:56px;height:56px}
+.links{display:flex;gap:26px;margin:0 auto}
+.links a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15.5px}
+.links a:hover{color:var(--nv2)}
+.links .v{display:inline-block;background:var(--nv);color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:1px 7px;margin-left:4px;vertical-align:2px}
+.nav .btn{min-height:42px;padding:9px 18px;font-size:15px}
+@media(max-width:940px){.links{display:none}.nav .btn{margin-left:auto}}
+.brand span{white-space:nowrap}@media(max-width:420px){.nav .lg{display:none}.brand{font-size:16px}}
+
+/* hero */
+.hero{padding-block:clamp(40px,6vw,80px) clamp(56px,7vw,90px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:40px;align-items:center}
+.app{display:flex;gap:14px;align-items:center}
+.app .ic{width:70px;height:70px;border-radius:18px;background:#fff;box-shadow:0 6px 20px #0b2f5e1f;display:grid;place-items:center;flex:none}
+.app .ic svg{width:50px;height:50px}
+.app b{display:block;font-size:19px;letter-spacing:-.01em}.app span{display:block;color:var(--mut);font-size:15px}
+.app em{font-style:normal;color:var(--cu);font-weight:700;font-size:15px}
+.app em::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--cu);margin-right:6px;vertical-align:1px}
+.new{display:inline-flex;align-items:center;gap:10px;margin:22px 0 18px;background:#e8eef7;border-radius:999px;padding:5px 14px 5px 5px;text-decoration:none;color:var(--nv);font-weight:600;font-size:15px}
+.new i{font-style:normal;background:var(--nv);color:#fff;font-size:12px;font-weight:800;letter-spacing:.04em;border-radius:999px;padding:4px 10px}
+.hero h1{font-size:clamp(44px,7vw,82px);font-weight:900;letter-spacing:-.045em;line-height:.98}
+.hero h1 span{color:var(--or)}
+.hero .lead{font-size:19px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.small{display:flex;gap:8px;align-items:center;color:var(--mut);font-size:15px;margin:18px 0 0}
+.small+.small{margin-top:8px}
+.small svg{width:16px;height:16px;flex:none;color:var(--nv2)}
+
+/* phones */
+.phs{position:relative;height:clamp(440px,48vw,580px)}
+.ph{position:absolute;width:clamp(200px,20vw,256px);aspect-ratio:9/19.3;border-radius:40px;background:#15171c;padding:10px;box-shadow:0 30px 60px -20px #0b2f5e55}
+.ph::before{content:"";position:absolute;top:16px;left:50%;transform:translateX(-50%);width:70px;height:8px;border-radius:9px;background:#2a2d34;z-index:2}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:31px;display:block;background:#fff}
+.ph.a{left:4%;top:9%;transform:rotate(-4deg)}
+.ph.b{right:6%;top:0}
+.blob{position:absolute;right:0;top:8%;width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#dfe9f6 0,#eef3f8 60%,transparent 70%);z-index:-1}
+.chip{position:absolute;display:flex;align-items:center;gap:10px;background:#fff;border-radius:18px;padding:12px 14px;box-shadow:0 12px 30px -10px #0b2f5e40;z-index:3;max-width:270px}
+.chip.dk{background:#15171c;color:#fff;border-radius:999px;padding:10px 16px;font-weight:700;font-size:14.5px}
+.chip.dk svg{width:16px;height:16px}
+.bub b{display:block;font-size:15px}.bub span{font-size:14.5px;line-height:1.35;display:block}
+.av{width:46px;height:46px;border-radius:50%;flex:none;overflow:hidden;background:linear-gradient(135deg,var(--nv),var(--fa));color:#fff;display:grid;place-items:center;font-weight:800;font-size:16px;letter-spacing:.02em}
+.av img{width:100%;height:100%;object-fit:cover}
+.hero .bub{right:-2%;top:30%}
+.hero .dk{left:0;bottom:6%}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.phs{height:500px;max-width:520px;width:100%;margin:0 auto}.ph{width:210px}.hero .bub{right:0}}
+@media(max-width:480px){.phs{height:440px}.ph{width:180px}.ph.a{left:0}.ph.b{right:0}.hero .bub{max-width:230px}}
+
+/* trust strip */
+.trust{border-block:1px solid var(--line);background:#fff}
+.trust .wrap{display:flex;flex-wrap:wrap;gap:12px 34px;align-items:center;justify-content:center;min-height:78px;color:var(--mut);font-size:14.5px}
+.trust b{color:var(--ink);font-weight:800;letter-spacing:-.01em;font-size:16px}
+.trust a{color:var(--mut)}
+
+/* map */
+.board{margin-top:34px;background:#fff;border:1px solid var(--line);border-radius:28px;padding:clamp(18px,2.6vw,30px);box-shadow:0 30px 60px -40px #0b2f5e66}
+.lbl{font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:0 0 10px}
+.gate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.gate a{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink);background:var(--bg);border-radius:18px;padding:14px;border:1.5px solid transparent}
+.gate a:hover{border-color:var(--nv)}
+.gate svg{flex:none;width:42px;height:42px}
+.gate b{display:block;font-size:18px;font-weight:800}.gate small{color:var(--mut);font-size:14px;line-height:1.35;display:block}
+.down{height:28px;display:flex;justify-content:center}.down i{width:2px;background:var(--line)}
+.mid{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:22px;align-items:center}
+.venn{display:block;color:var(--ink);text-decoration:none}.venn svg,.venn .ilu{width:100%;height:auto;display:block}.venn .ilu{border-radius:18px}
+.cyc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cy{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);border-radius:20px;padding:16px;background:var(--bg);border:1.5px solid transparent;transition:transform .15s}
+.cy:hover{transform:translateY(-3px);border-color:var(--c)}
+.cy .n{width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:10px}
+.cy h3{font-size:20px}.cy .min{font-size:13px;font-weight:700;color:var(--c)}
+.cy p{margin:6px 0 12px;font-size:15px;color:var(--mut)}
+.ad{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto}
+.ad span{flex:1 1 auto;font-size:11.5px;font-weight:700;text-align:center;padding:5px 6px;border-radius:999px;background:#fff;line-height:1.15}
+.ad span:nth-child(2){background:var(--c);color:#fff}
+.cy.b{border:1.5px dashed var(--line)}
+@media(max-width:860px){.gate,.cyc{grid-template-columns:1fr}.mid{grid-template-columns:1fr}.venn{max-width:280px;margin:0 auto}}
+
+/* gerbang */
+.gz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:34px}
+.gz article{background:#fff;border-radius:24px;padding:24px;border:1px solid var(--line)}
+.gz .n{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--c);color:#fff;margin-bottom:14px}
+.gz .n svg{width:22px;height:22px}
+.gz h3{font-size:24px;margin-bottom:8px}.gz p{margin:0 0 10px;color:#303640}.gz .q{color:var(--mut);font-size:15px}
+.ref{margin-top:16px;display:flex;gap:12px;align-items:center;background:var(--nv);color:#fff;border-radius:20px;padding:16px 20px}
+.ref b{white-space:nowrap}
+@media(max-width:800px){.gz{grid-template-columns:1fr}.ref{flex-direction:column;align-items:flex-start}}
+
+/* contoh */
+.kb{margin-top:34px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:30px;align-items:center;background:#fff;border-radius:30px;padding:clamp(20px,3vw,36px);border:1px solid var(--line)}
+.kb .tag{display:inline-block;background:#e5f3ea;color:#16683a;font-weight:700;font-size:13px;border-radius:999px;padding:4px 12px}
+.kb h3{font-size:clamp(28px,3.4vw,40px);font-weight:900;margin:12px 0 10px}
+.kb p{color:var(--mut);margin:0 0 14px}
+.three{display:grid;gap:10px;margin:0 0 20px;padding:0;list-style:none}
+.three li{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border-radius:16px;padding:12px 14px;font-size:15px}
+.three i{font-style:normal;flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px;background:var(--c)}
+.kb .acts{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.mini{width:96px;height:96px;border-radius:14px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;text-align:center;font-size:11.5px;color:var(--mut);padding:4px}
+.mini img,.mini canvas{width:86px!important;height:86px!important}
+.kbp{position:relative;display:flex;justify-content:center;gap:14px;align-items:flex-end}
+.kbp .w{width:min(100%,430px);border-radius:24px}
+.kbp .ph{position:relative;width:150px;flex:none;border-radius:30px;padding:7px}
+.kbp .ph img{border-radius:24px}
+.kbp .ph::before{top:11px;width:44px;height:6px}
+@media(max-width:900px){.kb{grid-template-columns:1fr}}
+@media(max-width:520px){.kbp{flex-direction:column;align-items:center}}
+.exh{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:56px 0 18px;flex-wrap:wrap}
+.exh h3{font-size:28px;font-weight:900}
+.exh p{margin:0;color:var(--mut)}
+.ex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:860px){.ex{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.ex{grid-template-columns:1fr}}
+.e{background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.e .tg{align-self:flex-start;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--alt);color:var(--nv2)}
+.e h3{font-size:18px}.e p{margin:0;font-size:14.5px;color:var(--mut)}
+.qr{width:124px;height:124px;align-self:center;background:#fff;border-radius:14px;border:1px solid var(--line);padding:7px;display:grid;place-items:center}
+.qr img,.qr canvas{width:108px!important;height:108px!important}
+.nq{font-size:12px;color:var(--mut);text-align:center;line-height:1.35}
+.e .btn{margin-top:auto;min-height:42px;font-size:15px}
+
+/* cycles tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.tab{display:inline-flex;align-items:center;gap:10px;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 18px 8px 8px;font:600 15.5px Inter,sans-serif;color:var(--ink);cursor:pointer}
+.tab i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--alt);font-size:13px;font-weight:800}
+.tab[aria-selected=true]{background:var(--nv);border-color:var(--nv);color:#fff}
+.tab[aria-selected=true] i{background:#ffffff26}
+.tbar{display:flex;justify-content:space-between;align-items:center;margin:18px 0 8px;color:var(--mut);font-size:15px}
+.tbar b{color:var(--ink)}
+.arr{display:flex;gap:8px}
+.arr button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center;color:var(--ink)}
+.arr button.nx{background:var(--nv);border-color:var(--nv);color:#fff}
+.arr svg{width:18px;height:18px}
+.pane{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:34px;align-items:start;margin-top:14px}
+.pane[hidden]{display:none}
+.pane h3{font-size:clamp(28px,3.2vw,38px);font-weight:900;margin-bottom:12px}
+.pane .min{display:inline-block;font-weight:700;color:var(--c);margin-bottom:10px}
+.say{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px;margin:16px 0}
+.say p{margin:0;font-size:16.5px;line-height:1.55}.say small{display:block;margin-top:8px;color:var(--mut);font-weight:600}
+.ln{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.st5{display:flex;flex-direction:column;background:#fff;border-radius:24px;border:1px solid var(--line);padding:6px 20px}
+.s5{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:start;padding:16px 0;border-top:1px solid var(--line)}
+.s5:first-child{border-top:0}
+.s5 .l{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;font-weight:800}
+.s5 h3{font-size:18px;margin:0 0 3px;letter-spacing:-.01em}.s5 p{margin:0;color:var(--mut);font-size:15px}
+.s5.rs{background:#fff7ef;margin:0 -20px;padding-inline:20px;border-top:1px dashed #f3c9a8}.s5.rs .l{background:#fff;border:2px solid var(--or);font-size:18px}.s5.rs h3{color:#9a3b06}
+.s5 em{font-style:normal;font-weight:700;font-size:13px;color:var(--c);white-space:nowrap;padding-top:4px}
+@media(max-width:860px){.pane{grid-template-columns:1fr}}
+
+/* jadual */
+.tl{margin-top:30px;border-top:1px solid #c9d8e8}
+.row{display:grid;grid-template-columns:52px 130px minmax(0,1fr) 80px;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid #c9d8e8}
+.row .n{width:44px;height:44px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:800}
+.row time{font-weight:700;color:var(--mut);font-size:15px}
+.row b{display:block;font-size:18px;letter-spacing:-.01em}.row span{color:var(--mut);font-size:15px}
+.row em{font-style:normal;font-weight:800;color:var(--c);text-align:right}
+.row .bar{height:6px;border-radius:9px;background:var(--c);opacity:.35;margin-top:8px}
+@media(max-width:640px){.row{grid-template-columns:44px minmax(0,1fr) auto;gap:12px}.row time{grid-column:2;grid-row:2;font-size:14px}.row>div{grid-column:2}.row em{grid-row:1;grid-column:3}}
+
+/* komponen */
+.kil{margin:30px 0 0;text-align:center}.kil img{width:min(100%,560px);border-radius:24px}
+.k3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:34px}
+.k3 article{background:#fff;border-radius:24px;padding:22px;border:1px solid var(--line)}
+.k3 .ic img{width:100%;height:100%;object-fit:cover;border-radius:14px}
+.k3 .ic{overflow:hidden;width:48px;height:48px;border-radius:14px;background:var(--c);opacity:.95;display:grid;place-items:center;color:#fff;font-weight:900;font-size:20px;margin-bottom:14px}
+.k3 h3{font-size:22px;margin-bottom:6px}.k3 p{margin:0;color:var(--mut)}
+.lay{margin-top:16px;background:#fff;border-radius:24px;padding:22px;border:1px solid var(--line)}
+.lay h3{font-size:20px;margin-bottom:8px}
+.lr{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.lr b{color:var(--c);font-weight:800}.lr span{color:var(--mut)}
+.sd{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.sd span{background:#fff4ec;border-radius:999px;padding:7px 13px;font-size:14.5px}
+.who{margin-top:18px;color:var(--mut)}
+@media(max-width:760px){.k3{grid-template-columns:1fr}.lr{grid-template-columns:1fr;gap:2px}}
+
+/* kisah */
+.jr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:34px}
+.fb{position:relative;display:grid;place-items:center}.fb svg{width:70%}.fb img{position:absolute;inset:0}
+@media(max-width:1140px){.jr{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.jm{background:#fff;border-radius:24px;padding:16px;border:1px solid var(--line);display:flex;flex-direction:column}
+.jm .yr{align-self:flex-start;background:var(--c);color:#fff;font-weight:800;font-size:14px;border-radius:999px;padding:5px 13px;margin-bottom:12px}
+.jm figure{margin:0 0 12px;border-radius:16px;overflow:hidden;aspect-ratio:16/10;background:var(--alt)}
+.jm img{width:100%;height:100%;object-fit:cover;display:block}
+.jm h3{font-size:19px;margin-bottom:6px;letter-spacing:-.015em}.jm p{color:var(--mut);margin:0 0 10px;font-size:15px}
+.jm .ev{margin-top:auto;font-size:13px;border-top:1px dashed var(--line);padding-top:10px;color:var(--c);font-weight:600}
+.jm.now{background:var(--nv);color:#fff;border-color:var(--nv)}
+.jm.now p{color:#d6e2f3}.jm.now .ev{color:#ffd2b8;border-color:#ffffff33}.jm.now a{color:#ffd2b8}
+.nowbox{aspect-ratio:16/10;border-radius:16px;margin-bottom:12px;display:grid;place-content:center;text-align:center;background:linear-gradient(135deg,var(--or),#ff9a5a);color:#fff}
+.nowbox b{font-size:32px;font-weight:900;letter-spacing:-.03em}.nowbox span{font-weight:600}
+.kh{font-size:24px;font-weight:900;margin:56px 0 14px}
+.kj{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:860px){.kj{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.kj{grid-template-columns:1fr}}
+.kj article{background:#fff;border-radius:20px;padding:16px;border:1px solid var(--line);border-top:5px solid var(--c)}
+.kj .lb{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--c)}
+.kj h4{font-size:16.5px;margin:5px 0 6px;letter-spacing:-.01em;line-height:1.25}.kj p{margin:0;color:var(--mut);font-size:14.5px}
+.rd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.rd a{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;text-decoration:none;color:var(--ink)}
+.rd a:hover{border-color:var(--nv)}
+.rd .d{flex:none;width:48px;height:48px;border-radius:14px;background:var(--alt);display:grid;place-items:center;color:var(--nv2)}
+.rd .d svg{width:24px;height:24px}
+.rd small{display:block;color:var(--mut);font-size:13px;font-weight:600}.rd b{display:block;line-height:1.3;letter-spacing:-.01em}
+.note2{font-size:13px;color:var(--mut);margin-top:12px}
+@media(max-width:980px){.jr{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.jr,.rd{grid-template-columns:1fr}}
+
+/* faq */
+.faq{max-width:760px;margin:30px auto 0;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:20px 0;font-weight:600;font-size:17px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:24px;line-height:1;color:var(--nv)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:0 0 20px;color:var(--mut)}
+.ctr{text-align:center}.ctr .lead{margin-inline:auto}
+
+/* penutup */
+.end{margin-top:56px;position:relative;overflow:hidden;background:var(--nv);color:#fff;border-radius:32px;padding:clamp(26px,4vw,48px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:30px;align-items:center}
+.end::after{content:"";position:absolute;right:-90px;top:-60px;width:320px;height:320px;border-radius:50%;background:#ffffff10}
+.end h2{font-size:clamp(30px,4vw,44px);font-weight:900}
+.end ol{margin:14px 0 0;padding-left:20px;color:#d6e2f3}.end li{margin:6px 0}.end li b{color:#fff}
+.end .box{position:relative;z-index:1;background:#ffffff14;border:1px solid #ffffff2b;border-radius:22px;padding:20px}
+.end .box p{margin:0 0 14px;color:#d6e2f3}.end .box b{color:#fff}
+.end .btn{background:#fff;color:var(--nv)}
+.end #ssN{font-size:14px;margin:12px 0 0}
+@media(max-width:800px){.end{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);background:#fff;margin-top:72px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:28px;font-size:14px;color:var(--mut)}
+footer b{color:var(--ink)}
+footer .lic{flex-basis:100%;font-size:13px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="lg" viewBox="0 0 50 50"><rect width="50" height="50" rx="13" fill="#0b2f5e"/><path d="M12 19v-5a2 2 0 0 1 2-2h5M31 12h5a2 2 0 0 1 2 2v5M38 31v5a2 2 0 0 1-2 2h-5M19 38h-5a2 2 0 0 1-2-2v-5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M25 16l2.6 6.4L34 25l-6.4 2.6L25 34l-2.6-6.4L16 25l6.4-2.6z" fill="#e8590c"/></symbol>
+<symbol id="ar" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="al" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="inf" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 11v6M12 7.5v.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<symbol id="clk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z" fill="currentColor"/><circle cx="12" cy="10" r="2.6" fill="#15171c"/></symbol>
+<symbol id="doc" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5M10 13h6M10 17h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="map" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z M9 4v14M15 6v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="nav"><div class="wrap">
+<a class="brand" href="#top"><img class="logo lgi" src="logo/logo.png" alt="" onload="this.nextElementSibling.remove()" onerror="this.remove()"><svg class="logo"><use href="#lg"/></svg><span>DidikAR<b>ealiti</b> AI</span></a>
+<nav class="links" aria-label="Menu"><a href="#peta">Peta</a><a href="#contoh">Contoh</a><a href="#cycle">Kitaran <span class="v">v3</span></a><a href="#kisah">Kisah</a><a href="#bantuan">Bantuan</a></nav>
+<a class="btn" href="cycle1.html">Mula<span class="lg">&nbsp;Kitaran 1</span> <svg><use href="#ar"/></svg></a>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+<div>
+<div class="app"><div class="ic"><img class="lgi" src="logo/logo.png" alt="" onload="this.nextElementSibling.remove()" onerror="this.remove()"><svg><use href="#lg"/></svg></div><div><b>DidikARealiti AI</b><span>Bengkel aplikasi web dengan AI generatif</span><em>Tanpa kod · Untuk semua pendidik</em></div></div>
+<a class="new" href="#cycle"><i>BAHARU</i> v3 · Kini tiga kitaran ADDIE <svg width="16" height="16"><use href="#ar"/></svg></a>
+<h1><span>Transform</span> idea anda kepada aplikasi.</h1>
+<p class="lead">Terangkan idea dengan bahasa biasa. AI generatif membinanya, anda yang menilai. Pulang hari ini dengan sekurang-kurangnya satu aplikasi web yang boleh digunakan orang lain.</p>
+<div class="cta"><a class="btn" href="cycle1.html">Mula Kitaran 1 <svg><use href="#ar"/></svg></a><a class="btn o" href="#contoh">Lihat hasil siap</a></div>
+<p class="small"><svg><use href="#clk"/></svg>2 jam 30 minit + rehat · tiga kitaran · satu peta</p>
+<p class="small"><svg><use href="#inf"/></svg><span>Selesai bengkel? Isi <a href="#penutup">soal selidik</a> untuk kod Kitaran 3.</span></p>
+</div>
+<div class="phs" aria-hidden="true">
+<div class="blob"></div>
+<div class="ph a"><img src="skrin/cycle1.jpg" alt=""></div>
+<div class="ph b"><img src="skrin/langit.jpg" alt=""></div>
+<div class="chip bub"><div class="av" data-av></div><div><b data-nama></b><span>Jom, idea anda boleh jadi aplikasi hari ini!</span></div></div>
+<div class="chip dk"><svg><use href="#pin"/></svg>Guru mereka bentuk, AI membina</div>
+</div>
+</div></section>
+
+<div class="trust"><div class="wrap"><b>UKM</b><b>FTSM</b><span>Hak cipta MyIPO LY2021005041</span><span>Dipaparkan dalam <a href="#bacaan">Wadah Digital UKM</a></span><span>Lebih 100 pendidik dilatih</span></div></div>
+
+<section class="band" id="peta"><div class="wrap">
+<span class="eye"><svg><use href="#map"/></svg>Peta bengkel</span>
+<h2 class="h2">Satu peta,<br>tiga cycle.</h2>
+<p class="lead">Lihat dulu gambaran besar, kemudian butirannya. Klik mana-mana bahagian peta.</p>
+<div class="board">
+<p class="lbl">Gerbang: mula di sini, kembali di sini pada penutup</p>
+<nav class="gate" aria-label="Gerbang">
+<a href="#gerbang"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#e8590c"/><path d="M20 29s-9-5.3-9-11.2A4.8 4.8 0 0 1 20 15a4.8 4.8 0 0 1 9 2.8C29 23.7 20 29 20 29z" fill="#fff"/></svg><span><b>Jiwa</b><small>Niat kerana Allah: ilmu yang dimanfaatkan</small></span></a>
+<a href="#gerbang"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#7c4dff"/><path d="M20 10a7 7 0 0 0-4 12.7V26h8v-3.3A7 7 0 0 0 20 10z" fill="#fff"/><rect x="16.5" y="28" width="7" height="3" rx="1.5" fill="#fff"/></svg><span><b>Mindset</b><small>Guru mereka bentuk, AI membina</small></span></a>
+<a href="#gerbang"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#2f9e5b"/><path d="M13 21l5 5 9-11" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Tindakan</b><small>Bina, uji, kongsi hari ini</small></span></a>
+</nav>
+<div class="down"><i></i></div>
+<div class="mid">
+<a class="venn" href="#komponen" aria-label="Tiga komponen: pedagogi, kandungan, serta teknologi AI dan AR, dengan guru di tengah">
+<img class="ilu" src="ilustrasi/komponen.png" alt="" onload="this.nextElementSibling.remove()" onerror="this.remove()">
+<svg viewBox="-14 0 288 220"><circle cx="95" cy="82" r="62" fill="#7c4dff" opacity=".18"/><circle cx="165" cy="82" r="62" fill="#e8590c" opacity=".18"/><circle cx="130" cy="140" r="62" fill="#1c63b8" opacity=".18"/>
+<circle cx="95" cy="82" r="62" fill="none" stroke="#7c4dff" stroke-width="2"/><circle cx="165" cy="82" r="62" fill="none" stroke="#e8590c" stroke-width="2"/><circle cx="130" cy="140" r="62" fill="none" stroke="#1c63b8" stroke-width="2"/>
+<g font-family="Inter,sans-serif" font-weight="700" font-size="14" text-anchor="middle" fill="currentColor"><text x="68" y="60">Pedagogi</text><text x="194" y="60">Kandungan</text><text x="130" y="188" font-size="13">Teknologi AI dan AR</text></g>
+<circle cx="130" cy="102" r="21" fill="#0b2f5e"/><text x="130" y="107" font-family="Inter,sans-serif" font-weight="800" font-size="13" fill="#fff" text-anchor="middle">Guru</text></svg>
+</a>
+<div>
+<div class="cyc">
+<a class="cy" href="#cycle1" style="--c:var(--al)"><span class="n">1</span><h3>Kitaran 1</h3><span class="min">35++ minit</span><p>Semua pada tahap yang sama. AI hasilkan 2 reka bentuk; pilih satu dan bina.</p><div class="ad"><span>Analisis</span><span>Reka bentuk</span><span>Bina</span><span>Laksana</span><span>Nilai</span></div></a>
+<a class="cy" href="#cycle2" style="--c:var(--fa)"><span class="n">2</span><h3>Kitaran 2</h3><span class="min">70++ minit</span><p>Inti bengkel. Template Kolb dengan AR, AI adaptif dan elemen persuasif.</p><div class="ad"><span>Analisis</span><span>Reka bentuk</span><span>Bina</span><span>Laksana</span><span>Nilai</span></div></a>
+<a class="cy b" href="#cycle3" style="--c:var(--cu)"><span class="n">3</span><h3>Kitaran 3</h3><span class="min">Bonus</span><p>Dari buku teks ke data murid dalam Google Sheet. Kod selepas soal selidik.</p><div class="ad"><span>Analisis</span><span>Reka bentuk</span><span>Bina</span><span>Laksana</span><span>Nilai</span></div></a>
+</div></div>
+</div>
+</div>
+</div></section>
+
+<section class="band warm" id="gerbang"><div class="wrap">
+<span class="eye">Gerbang</span>
+<h2 class="h2">Mulakan dengan niat yang ikhlas,<br>akhiri dengan tindakan.</h2>
+<p class="lead">Sebelum menyentuh teknologi, kita mulakan dengan sebab dan cara berfikir. Kita akan kembali ke sini pada penutup.</p>
+<div class="gz">
+<article style="--c:var(--al)"><span class="n"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.2-7-9a3.8 3.8 0 0 1 7-2.1A3.8 3.8 0 0 1 19 11c0 4.8-7 9-7 9z" fill="#fff"/></svg></span><h3>Jiwa</h3><p>Niat kerana Allah. Aplikasi yang digunakan orang lain ialah ilmu yang dimanfaatkan, salah satu daripada tiga amalan yang tidak terputus selepas kita tiada (hadis riwayat Muslim).</p><p class="q">Bagi semua: niat untuk memberi manfaat kepada murid, pelajar, staf atau anak-anak kita.</p></article>
+<article style="--c:var(--re)"><span class="n"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-3.5 10.9V17h7v-3.1A6 6 0 0 0 12 3zM9.5 20h5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></span><h3>Mindset</h3><p>Guru mereka bentuk, AI membina, guru menilai. Kita tidak perlu menjadi pengaturcara. Silap ialah sebahagian proses: uji, baiki, uji lagi.</p><p class="q">AI membantu, kita yang menentukan apa yang betul dan sesuai.</p></article>
+<article style="--c:var(--cu)"><span class="n"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Tindakan</h3><p>Pulang dengan satu aplikasi hari ini, dan kongsi dengan seorang murid, rakan atau anak minggu ini.</p><p class="q">Kecil tetapi siap lebih baik daripada besar tetapi tergantung.</p></article>
+</div>
+<div class="ref"><b>Refleksi penutup</b><span>Apa niat saya? Apa yang berubah dalam cara saya berfikir tentang AI? Apa satu tindakan saya minggu ini?</span></div>
+</div></section>
+
+<section class="band" id="contoh"><div class="wrap">
+<span class="eye">Lihat dulu hasil siap</span>
+<h2 class="h2">Inilah yang prompt<br>boleh bina.</h2>
+<p class="lead">Imbas kod QR dengan telefon. Kamera telefon lebih sesuai daripada kamera komputer riba.</p>
+<div class="kb">
+<div>
+<span class="tag">Hasil · dibina sepenuhnya dengan prompt</span>
+<h3>KembARaPiai</h3>
+<p>Aplikasi AR Taman Negara Johor Tanjung Piai, dengan 6 misi bersama Cikong.</p>
+<ul class="three">
+<li style="--c:var(--re)"><i>AR</i><span><b>Inilah AR:</b> pokok bakau, akar jangkang dan label muncul di atas pokok pop-up bercetak.</span></li>
+<li style="--c:var(--fa)"><i>AI</i><span><b>Inilah AI adaptif:</b> dalam Cari Burung, arnab berlumba dengan kura-kura. Logik kabur menetapkan kelajuan arnab.</span></li>
+<li style="--c:var(--or)"><i>♥</i><span><b>Inilah elemen persuasif:</b> Cikong mengajak, memberi petunjuk dan memuji.</span></li>
+</ul>
+<div class="acts"><a class="btn" href="https://nazatulainiabdmajid.github.io/kembarapiai/" target="_blank" rel="noopener">Buka KembARaPiai <svg><use href="#ar"/></svg></a><div class="mini" id="qrK"><span class="nq">Kod QR</span></div></div>
+</div>
+<div class="kbp"><img class="w" src="kembara/peta-ar.jpg" alt="KembARaPiai: peta misi dan AR pokok bakau dengan Cikong"><div class="ph"><img src="skrin/kembara-burung.jpg" alt="Misi Cari Burung: teropong, perlumbaan arnab dan kura-kura"></div></div>
+</div>
+<div class="exh"><div><h3>Contoh template DidikARealiti AI</h3><p>Setiap satu sudah ada Kolb, AR, AI adaptif dan Sokongan Dialog.</p></div><a class="btn o" href="contoh.html">Semua contoh <svg><use href="#ar"/></svg></a></div>
+<div class="ex" id="ex"></div>
+</div></section>
+
+<section class="band alt" id="cycle"><div class="wrap">
+<span class="eye">Tiga kitaran ADDIE</span>
+<h2 class="h2">Setiap kitaran,<br>satu pusingan ADDIE.</h2>
+<p class="lead">Analisis, Reka bentuk, Bina, Laksana, Nilai. Tertinggal Kitaran 1? Terus sertai Kitaran 2.</p>
+<div class="tabs" role="tablist">
+<button class="tab" role="tab" id="t1" aria-controls="cycle1" aria-selected="true"><i>1</i>Kitaran 1 · Semua</button>
+<button class="tab" role="tab" id="t2" aria-controls="cycle2" aria-selected="false"><i>2</i>Kitaran 2 · Pendidik</button>
+<button class="tab" role="tab" id="t3" aria-controls="cycle3" aria-selected="false"><i>3</i>Kitaran 3 · Bonus</button>
+</div>
+<div class="tbar"><span><b id="tno">Kitaran 1</b> daripada 3</span><div class="arr"><button id="pv" aria-label="Kitaran sebelum"><svg><use href="#al"/></svg></button><button class="nx" id="nx" aria-label="Kitaran seterusnya"><svg><use href="#ar"/></svg></button></div></div>
+<div class="pane" id="cycle1" role="tabpanel" aria-labelledby="t1" style="--c:var(--al)">
+<div><span class="min">35++ minit · semua pada tahap yang sama</span><h3>Dua reka bentuk, pilih satu, bina.</h3>
+<div class="say"><div class="av" data-av></div><div><p>"Macam pereka profesional: AI lukis dua pilihan dahulu, tanpa membina. Awak pilih yang paling kena di hati, baru kita bina."</p><small data-nama></small></div></div>
+<div class="ln"><a class="btn" href="cycle1.html">Buka Kitaran 1 <svg><use href="#ar"/></svg></a></div></div>
+<div class="st5" id="c1"></div>
+</div>
+<div class="pane" id="cycle2" role="tabpanel" aria-labelledby="t2" style="--c:var(--fa)" hidden>
+<div><span class="min">70++ minit · inti bengkel · ada rehat ringkas</span><h3>Template Kolb dengan AR, AI dan dialog.</h3>
+<div class="say"><div class="av" data-av></div><div><p>"Langkahnya sama macam Kitaran 1. Bezanya, template sudah ada AR, AI adaptif dan elemen persuasif, jadi fungsi penting kekal walaupun AI menulis semula aplikasi."</p><small data-nama></small></div></div>
+<div class="ln"><a class="btn" href="kit.html">Buka kit Kitaran 2 <svg><use href="#ar"/></svg></a><a class="btn o" href="contoh.html">Lihat template</a></div></div>
+<div class="st5" id="c2"></div>
+</div>
+<div class="pane" id="cycle3" role="tabpanel" aria-labelledby="t3" style="--c:var(--cu)" hidden>
+<div><span class="min">Bonus · kod selepas soal selidik</span><h3>Dari buku teks ke data murid.</h3>
+<div class="say"><div class="av" data-av></div><div><p>"Ambil gambar halaman buku teks, jadikan aplikasi Kolb, dan lihat siapa yang perlukan bantuan dalam Google Sheet."</p><small data-nama></small></div></div>
+<div class="ln"><a class="btn" href="cycle3.html">Buka Kitaran 3 <svg><use href="#ar"/></svg></a></div></div>
+<div class="st5" id="c3"></div>
+</div>
+</div></section>
+
+<section class="band alt" id="jadual" style="padding-top:0"><div class="wrap">
+<span class="eye"><svg><use href="#clk"/></svg>Aliran</span>
+<h2 class="h2">Lapan langkah,<br>2 jam 45 minit.</h2>
+<div class="tl" id="tl"></div>
+</div></section>
+
+<section class="band" id="komponen"><div class="wrap">
+<span class="eye">Kerangka</span>
+<h2 class="h2">Tiga komponen,<br>guru di tengah.</h2>
+<p class="lead">Aplikasi yang baik bukan sekadar teknologi. Guru menggabungkan tiga perkara, dan AI membantu menterjemahkannya kepada aplikasi yang berfungsi dan memotivasikan.</p>
+<figure class="kil"><img src="ilustrasi/komponen.png" alt="Tiga komponen: Pedagogi, Kandungan, serta Teknologi AI dan AR, dengan Guru di tengah" onerror="this.parentNode.remove()"></figure>
+<div class="k3">
+<article style="--c:var(--re)"><div class="ic"><img src="ilustrasi/pedagogi.png" alt="" onerror="this.replaceWith('P')"></div><h3>Pedagogi</h3><p>Kitaran Kolb: Alami, Renung, Faham, Cuba. Murid belajar daripada pengalaman, bukan sekadar membaca skrin.</p></article>
+<article style="--c:var(--or)"><div class="ic"><img src="ilustrasi/kandungan.png" alt="" onerror="this.replaceWith('K')"></div><h3>Kandungan</h3><p>Topik, fakta dan salah faham murid, disemak dengan DSKP, silibus atau dokumen rasmi.</p></article>
+<article style="--c:var(--fa)"><div class="ic"><img src="ilustrasi/teknologi.png" alt="" onerror="this.replaceWith('T')"></div><h3>Teknologi AI dan AR</h3><p>AR untuk pengalaman, AI adaptif untuk aras soalan, dan AI generatif untuk membina aplikasi daripada prompt.</p></article>
+</div>
+<div class="lay"><h3>Di dalam setiap aplikasi Kitaran 2: tiga lapisan</h3>
+<div class="lr" style="--c:var(--re)"><b>Kolb</b><span>Alami, Renung, Faham, Cuba: cara murid belajar</span></div>
+<div class="lr" style="--c:var(--fa)"><b>AR dan AI adaptif</b><span>Pengalaman yang hidup, dan soalan yang ikut tahap murid. Contoh: dalam Cari Burung KembARaPiai, logik kabur melaraskan kelajuan arnab mengikut prestasi pemain.</span></div>
+<div class="lr" style="--c:var(--or)"><b>Elemen persuasif</b><span>Sokongan Dialog yang membuatkan murid mahu terus mencuba:</span></div>
+<div class="sd"><span><b>Pencetus</b> mengajak mula</span><span><b>Peringatan</b> bila terhenti</span><span><b>Cadangan</b> bila tersilap</span><span><b>Pujian</b> bila berjaya</span><span><b>Ganjaran</b> bila siap</span></div>
+<a href="kit.html#s-sd">Lihat contoh Sokongan Dialog dalam kit</a></div>
+<p class="who">Bukan guru sekolah? Gantikan "murid" dengan pelajar universiti, staf yang dilatih, atau anak-anak di rumah. Kerangkanya sama.</p>
+</div></section>
+
+<section class="band warm" id="kisah"><div class="wrap">
+<span class="eye">Kisah di sebalik bengkel</span>
+<h2 class="h2">Dari kod, ke Unity,<br>ke prompt.</h2>
+<p class="lead">13 tahun, dari dewan kuliah ke sekolah, mencari cara supaya guru boleh membina AR sendiri. Setiap langkah ada bukti, dan setiap langkah menjadikannya lebih mudah untuk awak.</p>
+<div class="jr">
+<article class="jm" style="--c:#4f5b70"><span class="yr">2013</span><figure><img src="kisah/2013-dewan.jpg" alt="Dewan kuliah dengan skrin besar memaparkan AR di atas kad memori"></figure>
+<h3>AR dengan kod, di dewan kuliah</h3><p>Lebih 200 pelajar, satu kad memori (RAM) sebenar. Kamera mengecam RAM dan lapisan 3D muncul di skrin besar. Dibina dengan pengaturcaraan dan Metaio SDK.</p>
+<p class="ev">Projek PTS2013-112</p></article>
+<article class="jm" style="--c:var(--re)"><span class="yr">2014–15</span><figure><img src="kisah/2014-tablet.jpg" alt="Pelajar mengimbas helaian bergambar papan induk dengan tablet"></figure>
+<h3>Bukti: murid lebih fokus</h3><p>AR-CPULearn: helaian bergambar papan induk diimbas dengan tablet dalam kumpulan kecil. Skor tumpuan meningkat dengan AR (M = 3.239) berbanding slaid biasa (M = 3.015).</p>
+<p class="ev">AJBAS 2015 · <a href="https://www.sciencedirect.com/science/article/pii/S1877042815004875" target="_blank" rel="noopener">Procedia Social and Behavioral Sciences 2015</a>: lebih 100 sitasi</p></article>
+<article class="jm" style="--c:var(--cu)"><span class="yr">2018</span><figure class="fb"><img src="kisah/2018-kimia.jpg" alt="AR Kimia Kit: model 3D atom litium di atas kad" onerror="this.remove()"><svg viewBox="0 0 120 75" aria-hidden="true"><g fill="none" stroke="#2f9e5b" stroke-width="2.2"><ellipse cx="60" cy="37.5" rx="34" ry="12"/><ellipse cx="60" cy="37.5" rx="34" ry="12" transform="rotate(60 60 37.5)"/><ellipse cx="60" cy="37.5" rx="34" ry="12" transform="rotate(-60 60 37.5)"/></g><circle cx="60" cy="37.5" r="6" fill="#e8590c"/></svg></figure>
+<h3>AR Kimia Kit: penemuan terbimbing</h3><p>Ke sekolah menengah. Model 3D atom dan video eksperimen sebenar membantu murid mengaitkan atom Kumpulan 1 dengan kereaktifannya. Diuji bersama 25 murid berumur 16 tahun; markah ujian meningkat.</p>
+<p class="ev">IJASEIT 8(4-2), 2018 · 69 sitasi</p></article>
+<article class="jm" style="--c:var(--fa)"><span class="yr">2021</span><figure><img src="kisah/2021-unity.jpg" alt="Template Unity DidikARealiti"></figure>
+<h3>Template Unity DidikARealiti</h3><p>Pengalaman AR diterjemahkan menjadi template berasaskan Kolb: guru seret dan lepas tanpa kod. Lebih 100 pendidik dilatih, tetapi Unity dan Vuforia masih berat untuk ramai guru.</p>
+<p class="ev">Hak cipta MyIPO LY2021005041 · Geran P&amp;P PDI-2021-025 · <a href="https://youtu.be/97u7nPCR4Iw" target="_blank" rel="noopener">Tonton template</a></p></article>
+<article class="jm now" style="--c:var(--or)"><span class="yr">2026</span><div class="nowbox"><b>Hari ini</b><span>Bahasa biasa → aplikasi</span></div>
+<h3>AR dan aplikasi melalui prompt</h3><p>Tanpa Unity, tanpa memasang apa-apa. Guru menulis arahan, AI generatif membina aplikasi web berasaskan Kolb, lengkap dengan <b>AI adaptif logik kabur</b> dan <b>elemen persuasif</b>.</p>
+<p class="ev">Inilah yang awak buat hari ini, dalam 2 jam 30 minit.</p></article>
+</div>
+<h3 class="kh">Kajian semasa di belakang bengkel ini</h3>
+<div class="kj" id="kj"></div>
+<h3 class="kh" id="bacaan" style="margin-top:40px">Bacaan lanjut</h3>
+<div class="rd">
+<a href="https://www.ukm.my/wadahdigital/perkaya-bakat-digital-pendidik-melalui-inovasi-realiti-terimbuh-ar/" target="_blank" rel="noopener"><span class="d"><svg><use href="#doc"/></svg></span><span><small>Wadah Digital UKM · Ogos 2025</small><b>Perkaya Bakat Digital Pendidik melalui Inovasi Realiti Terimbuh (AR)</b></span></a>
+<a href="https://www.ukm.my/wadahdigital/pengaturcaraan-vibes-transformasi-idea-kepada-realiti-bersama-gemini-2/" target="_blank" rel="noopener"><span class="d"><svg><use href="#doc"/></svg></span><span><small>Wadah Digital UKM · Ogos 2026</small><b>Pengaturcaraan Vibes: Transformasi Idea kepada Realiti Bersama Gemini</b></span></a>
+</div>
+<p class="note2">Penyeliaan pelajar siswazah dinyatakan tanpa nama untuk menjaga privasi.</p>
+</div></section>
+
+<section class="band" id="bantuan"><div class="wrap">
+<div class="ctr"><span class="eye">Bantuan</span><h2 class="h2">Ada masalah? Cuba ini dulu.</h2></div>
+<div class="faq">
+<details><summary>Saya tertinggal Kitaran 1. Macam mana?</summary><p>Tidak mengapa. Terus sertai Kitaran 2 melalui butang "Buka kit Kitaran 2". Kitaran 1 boleh dibuat semula di rumah kerana semua prompt ada dalam halaman Kitaran 1.</p></details>
+<details><summary>Gemini tidak memaparkan pratonton aplikasi.</summary><p>Pastikan Canvas dihidupkan sebelum menampal prompt. Jika masih tiada, taip "Paparkan sebagai halaman web dalam Canvas" dan hantar semula.</p></details>
+<details><summary>Kamera tidak keluar atau skrin hitam.</summary><p>Benarkan akses kamera bila ditanya, dan buka pautan dalam Chrome atau Safari, bukan dalam pelayar dalam aplikasi WhatsApp. Kamera telefon lebih sesuai daripada kamera komputer riba.</p></details>
+<details><summary>Saya bukan guru. Boleh ikut?</summary><p>Boleh. Kitaran 1 ada contoh untuk pensyarah, penjawat awam dan umum. Gantikan "murid" dengan pelajar, staf atau anak-anak anda.</p></details>
+<details><summary>Bagaimana dapat kod Kitaran 3?</summary><p>Kod dipaparkan selepas anda menghantar soal selidik bengkel di bahagian penutup.</p></details>
+</div>
+
+<div class="end" id="penutup">
+<div><h2>Kembali ke Gerbang.</h2><p style="color:#d6e2f3;margin:10px 0 0">Ambil dua minit untuk menjawab dalam hati atau dalam chat:</p>
+<ol><li><b>Jiwa:</b> untuk siapa aplikasi saya, dan apa niat saya?</li><li><b>Mindset:</b> apa yang berubah dalam cara saya melihat AI?</li><li><b>Tindakan:</b> apa satu langkah saya minggu ini?</li></ol></div>
+<div class="box"><p><b>Soal selidik bengkel</b><br>Jawapan anda membantu kami menambah baik bengkel. Selepas menghantar, anda akan menerima kod Kitaran 3.</p><a class="btn" id="ss" href="#penutup">Buka soal selidik <svg><use href="#ar"/></svg></a><p id="ssN"></p></div>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><div><b>DidikARealiti AI versi 3</b><br>Fakulti Teknologi dan Sains Maklumat, Universiti Kebangsaan Malaysia</div><div>Guru mereka bentuk, AI membina, murid mengalami.</div><div class="lic">© 2026 Nazatul Aini Abd Majid, FTSM, UKM. Dilesenkan di bawah <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ms" target="_blank" rel="noopener license">CC BY-NC-SA 4.0</a>: boleh digunakan dan diubah suai untuk pendidikan dengan menyatakan sumber; tidak boleh dijual atau digunakan secara komersial.</div></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(function(){
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+
+/* pemandu (avatar) */
+const NAMA=window.V3_PEMANDU||'Fasilitator',AV=window.V3_AVATAR||'';
+const ini=NAMA.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+document.querySelectorAll('[data-nama]').forEach(e=>e.textContent=NAMA);
+document.querySelectorAll('[data-av]').forEach(e=>{e.textContent=ini;if(AV){const im=new Image();im.alt='';im.onload=()=>{e.textContent='';e.appendChild(im);};im.src=AV;}});
+
+/* aliran */
+const C={al:'var(--al)',fa:'var(--fa)',cu:'var(--cu)',re:'var(--re)',g:'#4f5b70'};
+const TL=[['0:00 – 0:10',10,'Pembukaan dan Gerbang','Hasil akhir, Jiwa, Mindset, Tindakan, peta bengkel','g'],
+['0:10 – 0:15',5,'Lihat hasil siap','KembARaPiai: prompt → aplikasi dengan AR, AI adaptif dan elemen persuasif','re'],
+['0:15 – 0:50',35,'Kitaran 1','2 reka bentuk, pilih satu, bina, kongsi, nilai','al','35++ min'],
+['0:50 – 1:05',15,'☕ Rehat 1','10–15 minit, sambil melihat hasil rakan dalam chat','g','10–15 min'],
+['1:05 – 1:10',5,'Peralihan','Kisah 2013 → Unity → prompt, dengan bukti kajian; tiga komponen','g'],
+['1:10 – 2:20',70,'Kitaran 2','Rancang, reka, bina · ☕ rehat ringkas 5–10 minit selepas Bina · uji, terbit','fa','70++ min'],
+['2:20 – 2:35',15,'Galeri dan refleksi','3–4 aplikasi peserta; kembali ke Gerbang','re'],
+['2:35 – 2:45',10,'Soal selidik','Kod Kitaran 3 bonus selepas hantar','cu']];
+$('tl').innerHTML=TL.map((t,i)=>`<div class="row" style="--c:${C[t[4]]}"><span class="n">${i+1}</span><time>${t[0]}</time><div><b>${esc(t[2])}</b><span>${esc(t[3])}</span><div class="bar" style="width:${Math.max(8,t[1]/70*100)}%"></div></div><em>${t[5]||t[1]+' min'}</em></div>`).join('');
+
+/* contoh */
+const qrIn=(box,u,s)=>{try{const url=new URL(u,location.href).href;if(window.QRCode&&/^https?:/.test(url)){box.innerHTML='';new QRCode(box,{text:url,width:s,height:s,correctLevel:QRCode.CorrectLevel.M});}else{const n=box.querySelector('.nq');if(n)n.textContent='Kod QR di laman GitHub';}}catch(x){}};
+const EX=[['jawi.html','Jawi di Sekelilingku','AR kad bercetak','Imbas kad bergambar; perkataan Jawi muncul di atasnya.'],
+['langit.html','Matahari, Bumi dan Bulan','AR dua kad','Gerakkan dua kad untuk melihat fasa Bulan dan gerhana.'],
+['daun.html','Makmal Daun','Gerak tangan','Kawal cahaya matahari dan air dengan gerakan tangan.'],
+['matematik.html','Pelan dan Dongakan','Model 3D','Pusingkan model 3D dan letakkan di atas meja.'],
+['arab.html','Nombor Arab','Padanan dan suara','Padankan nombor dan dengar sebutannya.'],
+['apung.html','Makmal Apung','Ramal dan uji','Ubah satu pemboleh ubah, ramal, lihat hasil.']];
+$('ex').innerHTML=EX.map((e,i)=>`<article class="e"><span class="tg">${esc(e[2])}</span><h3>${esc(e[1])}</h3><div class="qr" id="qr${i}"><span class="nq">Kod QR</span></div><p>${esc(e[3])}</p><a class="btn" href="${esc(e[0])}">Buka</a></article>`).join('');
+EX.forEach((e,i)=>qrIn($('qr'+i),e[0],108));
+qrIn($('qrK'),'https://nazatulainiabdmajid.github.io/kembarapiai/',86);
+
+/* kajian */
+const KJ=[['var(--or)','Kertas terkini · 2026','Techno-Spiritual Interaction: ray casting dalam AR untuk Amanah dan rasa kagum','Burung Hijrah: selamatkan burung hijrah tercemar minyak di Tanjung Piai melalui teropong ray casting. SUS 73.5; Kagum M = 4.45; Amanah M = 4.43; 97% mahu membina aplikasi bernilai moral. JISTM 11(44).','https://doi.org/10.35631/JISTM.1144054'],
+['var(--fa)','Geran','Perbadanan Taman Negara Johor (TT-2026-001)','Reka Bentuk Interaktif Aplikasi AR untuk Meningkatkan Pengalaman Eko-Pelancongan di Taman Negara Tanjung Piai: asas KembARaPiai.',''],
+['var(--al)','AI adaptif · logik kabur','Arnab lawan kura-kura','Logik kabur melihat masa mencari dan bilangan salah tekan, lalu menetapkan kelajuan arnab. Murid yang bergelut diberi ruang; murid yang laju dicabar. Enjin yang sama ada dalam template awak.',''],
+['#0e7c86','Kajian sarjana · tamat','AR multimodal: suara dan emosi','Model input multimodal AR untuk pembelajaran kosa kata emosi berasaskan pembelajaran berasaskan pengalaman (Kolb). Murid bercakap dan memberi emosi; AR memberi maklum balas.',''],
+['var(--re)','Penyeliaan PhD · FRGS 2025','AR, AI dan kaedah Ebbinghaus','Model kognitif interaksi multimodal dalam sistem AR dengan AI dan gamifikasi berdasarkan lengkung lupa Ebbinghaus: AI menentukan bila soalan diulang supaya ingatan kekal.',''],
+['var(--cu)','Penyeliaan PhD','Elemen persuasif dalam pembelajaran AR','Model penerimaan teknologi pembelajaran AR dengan elemen persuasif: asas Sokongan Dialog dalam template.','']]
+ .concat((window.V3_KAJIAN_TAMBAHAN||[]).map(k=>['var(--blue)',k[0],k[1],k[2],k[3]]));
+$('kj').innerHTML=KJ.filter(k=>k[2]).map(k=>`<article style="--c:${k[0]}"><span class="lb">${esc(k[1])}</span><h4>${k[4]?`<a href="${esc(k[4])}" target="_blank" rel="noopener">${esc(k[2])}</a>`:esc(k[2])}</h4><p>${esc(k[3])}</p></article>`).join('');
+
+/* cycle */
+const rest=(h,p,m)=>`<div class="s5 rs"><div class="l">☕</div><div><h3>${h}</h3><p>${p}</p></div><em>${m}</em></div>`;
+const step=(l,h,p,m)=>`<div class="s5"><div class="l">${l}</div><div><h3>${h}</h3><p>${p}</p></div><em>${m}</em></div>`;
+$('c1').innerHTML=[
+ step('1','Analisis','Idea apa, untuk siapa, apa yang mereka perlukan.','3 min'),
+ step('2','Reka bentuk','Pilih gambar inspirasi. Prompt 1: AI hasilkan 2 mockup statik tanpa membina. Pilih yang paling kena di hati.','10 min'),
+ step('3','Bina','Prompt 2: AI membina reka bentuk pilihan sebagai halaman web berfungsi.','10 min'),
+ step('4','Laksana','Kongsi pautan atau tangkapan skrin dalam chat bengkel.','5 min'),
+ step('5','Nilai','Rakan, atau AI sebagai pakar UI/UX (Prompt 3A), beri satu pujian dan cadangan. Prompt 3: baiki satu bahagian sahaja.','7 min'),
+ rest('Rehat 1','Selepas Kitaran 1. Sambil berehat, lihat hasil rakan dalam chat.','10–15 min')].join('');
+$('c2').innerHTML=[
+ step('1','Analisis','Topik, murid dan salah faham mereka. <a href="kit.html#s-cuba">Rancang 4 fasa</a>','10 min'),
+ step('2','Reka bentuk','Pilih template Kolb, rancang Alami, Renung, Faham, Cuba, dan pilih elemen persuasif. <a href="kit.html#s-galeri">Lima contoh</a> · <a href="kit.html#s-sd">Sokongan Dialog</a>','10 min'),
+ step('3','Bina','Isi penjana, salin Prompt 1, tampal dalam Gemini Canvas. <a href="kit.html#s-penjana">Penjana prompt</a>','25 min'),
+ rest('Rehat ringkas','Selepas Bina, sementara Gemini menyiapkan aplikasi. Fasilitator membantu yang tertinggal.','5–10 min'),
+ step('4','Laksana','Uji sebagai murid di telefon; terbit di GitHub (boleh disambung di rumah). <a href="kit.html#s-terbit">Terbit</a>','15 min'),
+ step('5','Nilai','Senarai semak dan butang FIX: uji, baiki, uji lagi. <a href="kit.html#s-semak">Semak</a>','10 min')].join('');
+$('c3').innerHTML=[
+ step('1','Analisis','Ambil gambar halaman buku teks.','10 min'),
+ step('2','Reka bentuk','AI cadangkan jadual 4 fasa Kolb; guru semak dan sahkan.','10 min'),
+ step('3','Bina','Prompt 1 dari kit, kemudian tambah rekod dengan Prompt B.','15 min'),
+ step('4','Laksana','Murid guna aplikasi dengan kod murid.','–'),
+ step('5','Nilai','Tab Ringkasan dan Soalan sukar dalam Google Sheet.','5 min')].join('');
+const tabs=[...document.querySelectorAll('.tab')];let cur=0;
+const show=(i,scroll)=>{cur=(i+3)%3;tabs.forEach((t,k)=>{t.setAttribute('aria-selected',k===cur);$('cycle'+(k+1)).hidden=k!==cur;});$('tno').textContent='Kitaran '+(cur+1);if(scroll)$('cycle').scrollIntoView();};
+tabs.forEach((t,k)=>t.addEventListener('click',()=>show(k)));
+$('pv').onclick=()=>show(cur-1);$('nx').onclick=()=>show(cur+1);
+const fromHash=()=>{const m=location.hash.match(/^#cycle([123])$/);if(m)show(+m[1]-1,true);};
+addEventListener('hashchange',fromHash);fromHash();
+
+/* soal selidik */
+const S=window.V3_SOAL_SELIDIK||'';
+if(S){$('ss').href=S;$('ss').target='_blank';$('ss').rel='noopener';}else{$('ssN').textContent='Pautan soal selidik dikongsi oleh penganjur semasa bengkel.';}
+})();
+</script>
+</body>
+</html>
